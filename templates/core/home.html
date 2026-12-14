@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Handloom Heritage | Authentic Handmade Indian Handloom Sarees{% endblock %}
+
+{% block content %}
+<!-- 1. Hero Banner -->
+<section class="hh-hero">
+  <img src="{% static 'images/hero_banner.jpg' %}" alt="Traditional Indian handloom silk saree draped beside a wooden shuttle" class="hh-hero-bg">
+  <div class="hh-hero-overlay"></div>
+  <div class="container hh-hero-content py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="hh-hero-badge mb-3">Exclusively Handmade &bull; Zero Machine Looms</span>
+        <h1 class="hh-hero-title mb-3">
+          Timeless Indian Handloom Sarees, Woven Thread by Thread
+        </h1>
+        <p class="lead mb-4" style="color: #EFE5D5; max-width: 600px;">
+          Discover heirloom Pochampally Ikat, Kanchipuram Mulberry Silk, Gadwal, Uppada Jamdani, and Banarasi sarees crafted on traditional looms by master artisan families.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'products:shop' %}" class="btn btn-hh-gold btn-lg px-4">
+            Explore Collection <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+          <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg px-4">
+            Our Weaving Story
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Regional Traditions Quick Browse -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="hh-section-eyebrow">Regional Weaves of India</span>
+      <h2 class="h2 fw-bold">Eight Iconic Handloom Traditions</h2>
+      <div class="hh-divider"><span></span><i class="bi bi-flower1"></i><span></span></div>
+    </div>
+
+    <div class="row g-3">
+      {% for cat in categories %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="d-block hh-category-pill-card text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <span class="small fw-semibold" style="color: var(--hh-gold);">{{ cat.origin_region }}</span>
+              <i class="bi bi-arrow-up-right text-muted small"></i>
+            </div>
+            <h3 class="h6 font-serif fw-bold mb-1" style="color: var(--hh-maroon);">{{ cat.name }}</h3>
+            <p class="small mb-0" style="color: var(--hh-brown-muted);">{{ cat.description|truncatewords:10 }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Featured Sarees Section -->
+<section class="py-5 hh-cream-section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+      <div>
+        <span class="hh-section-eyebrow">Curated Loom Editions</span>
+        <h2 class="h2 fw-bold mb-0">Featured Handloom Sarees</h2>
+      </div>
+      <a href="{% url 'products:shop' %}" class="btn btn-hh-outline btn-sm mt-3 mt-md-0">
+        View All Sarees <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for product in featured_sarees %}
+        <div class="col-12 col-sm-6 col-lg-3">
+          {% include 'includes/_saree_card.html' with product=product %}
+        </div>
+      {% empty %}
+        <div class="col-12 text-center py-4 text-muted">
+          Featured handloom sarees will appear here once added in the catalog.
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Best Selling Sarees Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+      <div>
+        <span class="hh-section-eyebrow">Patron Favorites</span>
+        <h2 class="h2 fw-bold mb-0">Best Selling Sarees</h2>
+      </div>
+      <a href="{% url 'products:shop' %}?sort=popular" class="btn btn-hh-outline btn-sm mt-3 mt-md-0">
+        Browse Popular Weaves <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for product in bestselling_sarees %}
+        <div class="col-12 col-sm-6 col-lg-3">
+          {% include 'includes/_saree_card.html' with product=product %}
+        </div>
+      {% empty %}
+        <div class="col-12 text-center py-4 text-muted">
+          Best selling handloom sarees will appear here soon.
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Traditional Weaving Story Section -->
+<section class="py-5 hh-cream-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <img src="{% static 'images/weaving_story.jpg' %}" alt="Indian handloom weaver guiding a wooden shuttle on a pit loom" class="img-fluid rounded-4 shadow">
+          <div class="p-3 rounded-3 shadow-sm position-absolute bottom-0 start-0 m-3" style="background-color: rgba(250, 246, 238, 0.94); border: 1px solid var(--hh-gold); max-width: 280px;">
+            <span class="d-block small fw-bold text-uppercase" style="color: var(--hh-maroon);">100% Pit &amp; Frame Loom</span>
+            <span class="small" style="color: var(--hh-brown-muted);">Each saree takes 7 to 45 days of patient human skill.</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="hh-section-eyebrow">Living Textile Heritage</span>
+        <h2 class="h2 fw-bold mb-3">Every Saree Carries the Rhythm of the Loom</h2>
+        <p class="mb-3">
+          Unlike power-loom textiles, a true handloom saree breathes with subtle human rhythm. From tying thousands of resist knots in Pochampally double ikat to interlocking silk borders by hand in Gadwal and Kanchipuram, every step happens without electricity-driven shuttles.
+        </p>
+        <p class="mb-4" style="color: var(--hh-brown-muted);">
+          Handloom Heritage partners exclusively with traditional weaving households so artisan communities earn fair value for their craft while saree connoisseurs receive authentic, heirloom-grade drapes.
+        </p>
+        <a href="{% url 'core:about' %}" class="btn btn-hh-primary">
+          Read Our Heritage Story
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Why Choose Handloom Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="hh-section-eyebrow">The Handloom Promise</span>
+      <h2 class="h2 fw-bold">Why Choose Authentic Handloom Sarees</h2>
+      <div class="hh-divider"><span></span><i class="bi bi-gem"></i><span></span></div>
+    </div>
+
+    <div class="row g-4 text-center">
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 h-100 rounded-4 border bg-white shadow-sm">
+          <div class="hh-feature-icon mx-auto"><i class="bi bi-hand-index-thumb"></i></div>
+          <h3 class="h5 font-serif fw-bold">Exclusively Handwoven</h3>
+          <p class="small text-muted mb-0">
+            We sell only handmade handloom sarees—never power-loom imitations or unrelated garments.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 h-100 rounded-4 border bg-white shadow-sm">
+          <div class="hh-feature-icon mx-auto"><i class="bi bi-people"></i></div>
+          <h3 class="h5 font-serif fw-bold">Artisan Livelihoods</h3>
+          <p class="small text-muted mb-0">
+            Direct collaboration with weaving clusters across Telangana, Andhra Pradesh, Tamil Nadu, and Varanasi.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 h-100 rounded-4 border bg-white shadow-sm">
+          <div class="hh-feature-icon mx-auto"><i class="bi bi-wind"></i></div>
+          <h3 class="h5 font-serif fw-bold">Breathable &amp; Heirloom</h3>
+          <p class="small text-muted mb-0">
+            Natural silk and handspun cotton yarns drape gracefully in Indian weather and last across generations.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="p-4 h-100 rounded-4 border bg-white shadow-sm">
+          <div class="hh-feature-icon mx-auto"><i class="bi bi-shield-check"></i></div>
+          <h3 class="h5 font-serif fw-bold">Transparent Provenance</h3>
+          <p class="small text-muted mb-0">
+            Every product page clearly documents weaving technique, yarn fabric, saree length, blouse piece, and region.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Customer Voices / Patron Appreciation -->
+<section class="py-5 hh-cream-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="hh-section-eyebrow">Community &amp; Craft Appreciation</span>
+      <h2 class="h2 fw-bold">What Saree Patrons Value in Handloom</h2>
+      <div class="hh-divider"><span></span><i class="bi bi-chat-quote"></i><span></span></div>
+      <p class="small text-muted mx-auto" style="max-width: 620px;">
+        Reflections on the beauty of regional Indian handlooms. Have you draped one of our weaves? <a href="{% url 'core:contact' %}" class="fw-semibold">Share your saree story with us.</a>
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+          <i class="bi bi-quote fs-2" style="color: var(--hh-gold);"></i>
+          <p class="fst-italic mb-3">
+            "The geometric clarity of a true Pochampally double ikat weave is unmistakable—every motif aligns effortlessly across the pallu."
+          </p>
+          <div class="fw-bold font-serif" style="color: var(--hh-maroon);">Pochampally Ikat Tradition</div>
+          <div class="small text-muted">Telangana &bull; Double Ikat Silk</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+          <i class="bi bi-quote fs-2" style="color: var(--hh-gold);"></i>
+          <p class="fst-italic mb-3">
+            "Uppada Jamdani sarees feel almost weightless on the shoulder while carrying luminous zari floral work suitable for weddings and pujas."
+          </p>
+          <div class="fw-bold font-serif" style="color: var(--hh-maroon);">Uppada Jamdani Tradition</div>
+          <div class="small text-muted">Andhra Pradesh &bull; Extra-Weft Silk</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+          <i class="bi bi-quote fs-2" style="color: var(--hh-gold);"></i>
+          <p class="fst-italic mb-3">
+            "A genuine Gadwal or Kanchipuram korvai border carries a crispness and durability that machine looms simply cannot reproduce."
+          </p>
+          <div class="fw-bold font-serif" style="color: var(--hh-maroon);">Korvai &amp; Kuttu Heritage</div>
+          <div class="small text-muted">South Indian Weaving Clusters</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Newsletter Subscription -->
+<section class="py-5">
+  <div class="container">
+    <div class="p-4 p-md-5 rounded-4 text-center text-white shadow" style="background: linear-gradient(135deg, #49111B 0%, #631A26 55%, #3B2318 100%); border: 1px solid var(--hh-gold);">
+      <span class="hh-section-eyebrow" style="color: var(--hh-gold-light);">Join the Heritage Circle</span>
+      <h2 class="h3 font-serif text-white mb-2">Receive Loom Stories &amp; New Saree Releases</h2>
+      <p class="mb-4 mx-auto" style="max-width: 560px; color: #EADFD0;">
+        Subscribe for seasonal handloom drops, artisan spotlights, and traditional saree care guides.
+      </p>
+      <form method="post" action="{% url 'core:newsletter_subscribe' %}" class="row g-2 justify-content-center mx-auto" style="max-width: 520px;">
+        {% csrf_token %}
+        <div class="col-12 col-sm-8">
+          {{ newsletter_form.email }}
+        </div>
+        <div class="col-12 col-sm-4">
+          <button type="submit" class="btn btn-hh-gold w-100">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Handloom Heritage - Authentic handmade traditional Indian handloom sarees woven by master artisan families across India.">
+  <title>{% block title %}Handloom Heritage | Authentic Indian Handloom Sarees{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Heritage Theme -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Top Announcement Bar -->
+  <div class="hh-topbar py-2 text-center px-3">
+    <span>100% Handmade Traditional Indian Handloom Sarees</span>
+    <span class="gold-dot mx-2">&bull;</span>
+    <span>Complimentary Shipping Across India Above &#8377;5,000</span>
+    <span class="gold-dot mx-2 d-none d-md-inline">&bull;</span>
+    <span class="d-none d-md-inline">Supporting Heritage Artisan Clusters</span>
+  </div>
+
+  <!-- Primary Navigation Bar -->
+  <nav class="navbar navbar-expand-lg hh-navbar sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand hh-brand" href="{% url 'core:home' %}">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="16.5" stroke="#C59B38" stroke-width="1.5" fill="#631A26"/>
+          <path d="M10 18C13.5 12.5 22.5 12.5 26 18C22.5 23.5 13.5 23.5 10 18Z" stroke="#E6C97D" stroke-width="1.6"/>
+          <circle cx="18" cy="18" r="3" fill="#E6C97D"/>
+          <line x1="7" y1="18" x2="29" y2="18" stroke="#FAF6EE" stroke-width="1" stroke-dasharray="2 2"/>
+        </svg>
+        <span>
+          Handloom Heritage
+          <span class="hh-brand-subtitle">Woven by Tradition</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <!-- Cart Icon -->
+        <a href="{% url 'cart:detail' %}" class="hh-cart-btn" aria-label="Shopping Cart">
+          <i class="bi bi-bag-heart fs-5"></i>
+          <span class="hh-cart-badge">{{ cart_item_count|default:0 }}</span>
+        </a>
+
+        <!-- Auth Buttons / User Menu -->
+        {% if user.is_authenticated %}
+          <div class="dropdown">
+            <button class="btn btn-hh-outline btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle"></i>
+              <span class="d-none d-sm-inline">{{ user.first_name|default:user.username }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+              <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'orders:my_orders' %}"><i class="bi bi-box-seam me-2"></i>My Orders</a></li>
+              {% if user.is_staff %}
+                <li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-shield-lock me-2"></i>Admin Panel</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-hh-outline btn-sm d-none d-sm-inline-block">Login</a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-hh-primary btn-sm d-none d-sm-inline-block">Register</a>
+        {% endif %}
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link hh-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'core:home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link hh-nav-link {% if request.resolver_match.url_name == 'shop' %}active{% endif %}" href="{% url 'products:shop' %}">Shop</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link hh-nav-link dropdown-toggle {% if request.resolver_match.url_name == 'collections' %}active{% endif %}" href="{% url 'products:collections' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Collections
+            </a>
+            <ul class="dropdown-menu shadow-sm border-0">
+              <li><a class="dropdown-item fw-semibold" href="{% url 'products:collections' %}">All Handloom Traditions</a></li>
+              <li><hr class="dropdown-divider"></li>
+              {% for cat in nav_categories %}
+                <li><a class="dropdown-item" href="{% url 'products:shop' %}?category={{ cat.slug }}">{{ cat.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link hh-nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'core:about' %}">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link hh-nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'core:contact' %}">Contact</a>
+          </li>
+        </ul>
+
+        <!-- Navbar Search -->
+        <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" method="get" action="{% url 'products:shop' %}">
+          <div class="input-group input-group-sm">
+            <input class="form-control hh-search-input" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search Pochampally, Kanchipuram..." aria-label="Search handloom sarees">
+            <button class="btn hh-search-btn" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+          </div>
+        </form>
+
+        <!-- Mobile Auth Links -->
+        {% if not user.is_authenticated %}
+          <div class="d-flex gap-2 d-sm-none mt-2">
+            <a href="{% url 'accounts:login' %}" class="btn btn-hh-outline btn-sm flex-fill">Login</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-hh-primary btn-sm flex-fill">Register</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm border-0" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="hh-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h4 class="font-serif text-white mb-2">Handloom Heritage</h4>
+          <p class="small mb-3" style="color: #DFD2C0;">
+            Dedicated exclusively to authentic, handmade traditional Indian handloom sarees. Every drape carries generations of pit-loom artistry, natural craftsmanship, and timeless regional heritage.
+          </p>
+          <p class="small mb-0" style="color: var(--hh-gold-light);">
+            <i class="bi bi-stars me-1"></i> Pure Handloom Sarees Only &bull; Zero Machine-Made Imitations
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled d-grid gap-2">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'products:shop' %}">Shop Sarees</a></li>
+            <li><a href="{% url 'products:collections' %}">Weave Collections</a></li>
+            <li><a href="{% url 'core:about' %}">Our Weaving Story</a></li>
+            <li><a href="{% url 'core:contact' %}">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Handloom Traditions</h5>
+          <ul class="list-unstyled d-grid gap-1">
+            {% for cat in nav_categories|slice:":6" %}
+              <li><a href="{% url 'products:shop' %}?category={{ cat.slug }}">{{ cat.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Customer Care &amp; Atelier</h5>
+          <ul class="list-unstyled small d-grid gap-2" style="color: #DFD2C0;">
+            <li><i class="bi bi-geo-alt me-2 text-warning"></i>Heritage Craft House, Banjara Hills, Hyderabad, Telangana 500034</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i>+91 40 2335 8490</li>
+            <li><i class="bi bi-envelope me-2 text-warning"></i>care@handloomheritage.in</li>
+            <li><i class="bi bi-clock me-2 text-warning"></i>Mon &ndash; Sat: 10:00 AM &ndash; 7:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgba(230, 201, 125, 0.25);">
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small" style="color: #CFC0AB;">
+        <div>&copy; {% now "Y" %} Handloom Heritage. Preserving India's Handwoven Legacy.</div>
+        <div class="mt-2 mt-md-0">
+          <a href="{% url 'accounts:profile' %}" class="me-3">My Account</a>
+          <a href="{% url 'orders:my_orders' %}" class="me-3">Track Orders</a>
+          <a href="{% url 'cart:detail' %}">Shopping Bag</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

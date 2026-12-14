@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-4 hh-cream-section">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <span class="hh-section-eyebrow">Order History</span>
+      <h1 class="h2 font-serif fw-bold mb-0">My Saree Orders</h1>
+    </div>
+    <a href="{% url 'products:shop' %}" class="btn btn-hh-outline btn-sm">Shop More Sarees</a>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    {% if orders %}
+      <div class="bg-white rounded-4 border shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead style="background-color: var(--hh-cream);">
+              <tr class="small text-uppercase">
+                <th class="ps-4 py-3">Order ID</th>
+                <th class="py-3">Placed On</th>
+                <th class="py-3">Items</th>
+                <th class="py-3">Payment</th>
+                <th class="py-3">Total</th>
+                <th class="py-3">Status</th>
+                <th class="pe-4 py-3 text-end">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+                <tr>
+                  <td class="ps-4 fw-bold" style="color: var(--hh-maroon);">{{ order.order_id }}</td>
+                  <td class="small">{{ order.created_at|date:"d M Y, h:i A" }}</td>
+                  <td class="small">{{ order.items.count }} item{{ order.items.count|pluralize }}</td>
+                  <td class="small">{{ order.get_payment_method_display }}</td>
+                  <td class="fw-bold">&#8377;{{ order.total_amount|floatformat:2 }}</td>
+                  <td><span class="badge {{ order.status_badge_class }}">{{ order.status }}</span></td>
+                  <td class="pe-4 text-end">
+                    <a href="{% url 'orders:order_detail' order.order_id %}" class="btn btn-hh-outline btn-sm">View Order</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% else %}
+      <div class="p-5 text-center bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 560px;">
+        <i class="bi bi-box-seam fs-1 text-muted d-block mb-3"></i>
+        <h2 class="h4 font-serif fw-bold mb-2">No Orders Yet</h2>
+        <p class="text-muted mb-4">Once you place an order for a handloom saree, its live tracking status will appear here.</p>
+        <a href="{% url 'products:shop' %}" class="btn btn-hh-primary">Browse Handloom Sarees</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

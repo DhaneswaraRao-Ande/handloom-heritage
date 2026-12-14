@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop Handmade Handloom Sarees | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-4 hh-cream-section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+      <div>
+        <span class="hh-section-eyebrow">100% Handmade Handloom Sarees</span>
+        <h1 class="h2 fw-bold mb-1">
+          {% if selected_category %}
+            {{ selected_category.name }}
+          {% elif selected_occasion %}
+            {{ selected_occasion.name }} Sarees
+          {% else %}
+            Handloom Saree Collection
+          {% endif %}
+        </h1>
+        <p class="small text-muted mb-0">
+          Showing {{ total_results }} authentic handloom saree{{ total_results|pluralize }}
+          {% if search_query %}matching &ldquo;{{ search_query }}&rdquo;{% endif %}
+        </p>
+      </div>
+      <nav aria-label="breadcrumb" class="mt-2 mt-md-0">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Shop</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Filter Sidebar -->
+      <aside class="col-lg-3">
+        <div class="p-4 bg-white rounded-4 border shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 font-serif fw-bold mb-0">Filter Sarees</h2>
+            <a href="{% url 'products:shop' %}" class="small text-decoration-underline">Reset</a>
+          </div>
+
+          <form method="get" action="{% url 'products:shop' %}">
+            <!-- Search -->
+            <div class="mb-3">
+              <label for="shopSearchInput" class="form-label small fw-semibold">Search Weave or Region</label>
+              <input type="text" id="shopSearchInput" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="e.g., Ikat, Mulberry, Zari">
+            </div>
+
+            <!-- Category Filter -->
+            <div class="mb-3">
+              <label for="categorySelect" class="form-label small fw-semibold">Handloom Category</label>
+              <select id="categorySelect" name="category" class="form-select form-select-sm">
+                <option value="">All Handloom Sarees</option>
+                {% for cat in categories %}
+                  <option value="{{ cat.slug }}" {% if selected_category_slug == cat.slug %}selected{% endif %}>
+                    {{ cat.name }} ({{ cat.active_count }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Occasion Filter -->
+            {% if occasions %}
+              <div class="mb-3">
+                <label for="occasionSelect" class="form-label small fw-semibold">Occasion / Drape</label>
+                <select id="occasionSelect" name="occasion" class="form-select form-select-sm">
+                  <option value="">All Occasions</option>
+                  {% for occ in occasions %}
+                    <option value="{{ occ.slug }}" {% if selected_occasion_slug == occ.slug %}selected{% endif %}>
+                      {{ occ.name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+
+            <!-- Price Filter -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Price Range (&#8377;)</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="number" name="min_price" value="{{ min_price }}" min="0" class="form-control form-control-sm" placeholder="Min &#8377;">
+                </div>
+                <div class="col-6">
+                  <input type="number" name="max_price" value="{{ max_price }}" min="0" class="form-control form-control-sm" placeholder="Max &#8377;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Sort -->
+            <div class="mb-3">
+              <label for="sortSelect" class="form-label small fw-semibold">Sort By</label>
+              <select id="sortSelect" name="sort" class="form-select form-select-sm">
+                <option value="popular" {% if sort_by == 'popular' %}selected{% endif %}>Popularity</option>
+                <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest Arrivals</option>
+              </select>
+            </div>
+
+            <!-- In Stock Only -->
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" name="in_stock" value="1" id="inStockCheck" {% if in_stock_only %}checked{% endif %}>
+              <label class="form-check-label small" for="inStockCheck">
+                Available in stock only
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-hh-primary btn-sm w-100">Apply Filters</button>
+          </form>
+
+          <!-- Quick Category Links -->
+          <hr class="my-4">
+          <h3 class="h6 font-serif fw-bold mb-2">Browse by Tradition</h3>
+          <div class="list-group list-group-flush small">
+            {% for cat in categories %}
+              <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="list-group-item list-group-item-action px-0 py-1 border-0 d-flex justify-content-between {% if selected_category_slug == cat.slug %}fw-bold text-maroon{% endif %}">
+                <span>{{ cat.name }}</span>
+                <span class="text-muted">{{ cat.active_count }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <div class="col-lg-9">
+        {% if products %}
+          <div class="row g-4">
+            {% for product in products %}
+              <div class="col-12 col-sm-6 col-xl-4">
+                {% include 'includes/_saree_card.html' with product=product %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Pagination -->
+          {% if page_obj.has_other_pages %}
+            <nav aria-label="Shop pagination" class="mt-5">
+              <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                  <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category_slug|urlencode }}&occasion={{ selected_occasion_slug|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}{% if in_stock_only %}&in_stock=1{% endif %}">Previous</a>
+                  </li>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                  <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}&q={{ search_query|urlencode }}&category={{ selected_category_slug|urlencode }}&occasion={{ selected_occasion_slug|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}{% if in_stock_only %}&in_stock=1{% endif %}">{{ num }}</a>
+                  </li>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                  <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category_slug|urlencode }}&occasion={{ selected_occasion_slug|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}{% if in_stock_only %}&in_stock=1{% endif %}">Next</a>
+                  </li>
+                {% endif %}
+              </ul>
+            </nav>
+          {% endif %}
+        {% else %}
+          <div class="p-5 text-center bg-white rounded-4 border shadow-sm">
+            <i class="bi bi-search fs-1 text-muted d-block mb-3"></i>
+            <h2 class="h4 font-serif fw-bold mb-2">No Handloom Sarees Matched Your Filter</h2>
+            <p class="text-muted mb-4">Try clearing your price range or search keywords to browse all authentic handloom sarees.</p>
+            <a href="{% url 'products:shop' %}" class="btn btn-hh-primary">Show All Handloom Sarees</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

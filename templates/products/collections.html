@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Handloom Collections | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-5 hh-cream-section">
+  <div class="container text-center">
+    <span class="hh-section-eyebrow">Regional Indian Craftsmanship</span>
+    <h1 class="display-5 fw-bold mb-2">Handloom Saree Collections</h1>
+    <p class="text-muted mx-auto mb-0" style="max-width: 660px;">
+      Explore eight revered Indian handloom saree traditions, each defined by its distinct loom architecture, natural yarns, and regional motifs.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    {% if occasions %}
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+        <a href="{% url 'products:shop' %}" class="btn btn-hh-outline btn-sm rounded-pill">All Occasions</a>
+        {% for occ in occasions %}
+          <a href="{% url 'products:shop' %}?occasion={{ occ.slug }}" class="btn btn-hh-outline btn-sm rounded-pill">
+            {{ occ.name }} ({{ occ.active_count }})
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+      {% for cat in categories %}
+        <div class="col-md-6 col-lg-3">
+          <div class="hh-saree-card">
+            <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="hh-saree-img-wrap d-block">
+              {% if cat.image %}
+                <img src="{{ cat.image.url }}" alt="{{ cat.name }}" loading="lazy">
+              {% else %}
+                <img src="{% static 'images/hero_banner.jpg' %}" alt="{{ cat.name }}" loading="lazy">
+              {% endif %}
+              <span class="hh-badge-handloom">{{ cat.origin_region }}</span>
+            </a>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <h2 class="h5 font-serif fw-bold mb-2" style="color: var(--hh-maroon);">{{ cat.name }}</h2>
+              <p class="small text-muted mb-3">{{ cat.description }}</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="small fw-semibold" style="color: var(--hh-gold);">{{ cat.active_count }} Saree{{ cat.active_count|pluralize }}</span>
+                <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="btn btn-hh-primary btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

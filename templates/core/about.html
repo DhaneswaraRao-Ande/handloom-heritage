@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-5 hh-cream-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hh-section-eyebrow">Our Mission &amp; Heritage</span>
+        <h1 class="display-5 fw-bold mb-3">Preserving India's Living Handloom Saree Craftsmanship</h1>
+        <p class="lead mb-3" style="color: var(--hh-brown-muted);">
+          Handloom Heritage was founded with a singular promise: to bring authentic, purely handmade Indian handloom sarees directly from traditional weaving communities to appreciative wardrobes.
+        </p>
+        <p class="mb-4">
+          We never stock machine-made sarees, synthetic power-loom copies, or non-saree apparel. Every piece in our collection is woven on wooden pit looms or frame looms by skilled artisan families whose knowledge has passed across generations.
+        </p>
+        <a href="{% url 'products:shop' %}" class="btn btn-hh-primary">Explore Our Handloom Sarees</a>
+      </div>
+      <div class="col-lg-6">
+        <img src="{% static 'images/weaving_story.jpg' %}" alt="Traditional Indian handloom weaving" class="img-fluid rounded-4 shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+          <h2 class="h4 font-serif fw-bold mb-3" style="color: var(--hh-maroon);">
+            <i class="bi bi-threads me-2 text-warning"></i>Traditional Weaving &amp; Handmade Craft
+          </h2>
+          <p class="mb-2">
+            Creating a single handloom saree begins days before the shuttle moves. Yarns are scoured, dyed in small batches, starched with natural rice gruel, and carefully warped thread by thread onto wooden beams.
+          </p>
+          <p class="mb-0 text-muted">
+            Techniques such as Pochampally double ikat resist dyeing, Gadwal kuttu interlocking, Kanchipuram three-shuttle korvai, Banarasi kadhua brocade, and Srikalahasti bamboo-pen Kalamkari rely entirely on human rhythm and eyesight.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+          <h2 class="h4 font-serif fw-bold mb-3" style="color: var(--hh-maroon);">
+            <i class="bi bi-heart me-2 text-warning"></i>Why Supporting Artisans Matters
+          </h2>
+          <p class="mb-2">
+            Handloom weaving is India's second-largest rural livelihood sector after agriculture, sustaining millions of weavers, dyers, warpers, and spinners.
+          </p>
+          <p class="mb-0 text-muted">
+            When you choose a handmade saree over a fast-fashion power-loom print, you sustain dignified village livelihoods, reduce industrial energy consumption, and keep centuries-old regional textile dialects alive.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 hh-cream-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="hh-section-eyebrow">Across Weaving Clusters</span>
+      <h2 class="h2 fw-bold">Indian Weaving Communities We Celebrate</h2>
+      <div class="hh-divider"><span></span><i class="bi bi-compass"></i><span></span></div>
+    </div>
+
+    <div class="row g-4">
+      {% for cat in categories %}
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 bg-white rounded-4 border h-100 shadow-sm">
+            <span class="small fw-bold text-uppercase" style="color: var(--hh-gold);">{{ cat.origin_region }}</span>
+            <h3 class="h5 font-serif fw-bold mt-1 mb-2">{{ cat.name }}</h3>
+            <p class="small text-muted mb-3">{{ cat.description }}</p>
+            <a href="{% url 'products:shop' %}?category={{ cat.slug }}" class="small fw-semibold">
+              Shop {{ cat.name }} <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

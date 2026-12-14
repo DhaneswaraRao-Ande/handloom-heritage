@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Handloom Heritage{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'products:shop' %}">Shop</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'products:shop' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5">
+    <!-- Left: Multiple Product Images -->
+    <div class="col-lg-6">
+      {% with primary=product.primary_image %}
+        <img
+          id="mainSareeImage"
+          src="{% if primary %}{{ primary.image.url }}{% else %}{% static 'images/hero_banner.jpg' %}{% endif %}"
+          alt="{{ product.name }}"
+          class="hh-detail-main-img shadow-sm mb-3"
+        >
+      {% endwith %}
+
+      {% if images %}
+        <div class="d-flex flex-wrap gap-2">
+          {% for img in images %}
+            <button
+              type="button"
+              class="hh-thumb-btn {% if forloop.first %}active{% endif %}"
+              data-image-src="{{ img.image.url }}"
+              data-image-alt="{{ img.alt_text|default:product.name }}"
+              aria-label="View saree photo {{ forloop.counter }}"
+            >
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Saree Details & Purchase Controls -->
+    <div class="col-lg-6">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <a href="{% url 'products:shop' %}?category={{ product.category.slug }}" class="badge text-bg-light border text-decoration-none" style="color: var(--hh-maroon) !important;">
+          {{ product.category.name }}
+        </a>
+        <span class="small text-muted">SKU: {{ product.sku }}</span>
+      </div>
+
+      <h1 class="h2 font-serif fw-bold mb-3">{{ product.name }}</h1>
+
+      <!-- Price -->
+      <div class="d-flex align-items-baseline gap-3 mb-3">
+        <span class="fs-2 fw-bold" style="color: var(--hh-maroon);">&#8377;{{ product.effective_price|floatformat:0 }}</span>
+        {% if product.has_discount %}
+          <span class="fs-5 text-muted text-decoration-line-through">&#8377;{{ product.price|floatformat:0 }}</span>
+          <span class="badge bg-danger">Save {{ product.discount_percentage }}%</span>
+        {% endif %}
+      </div>
+
+      <!-- Stock Availability -->
+      <div class="mb-4">
+        {% if product.in_stock %}
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+            <i class="bi bi-check-circle me-1"></i>In Stock &mdash; {{ product.stock }} handloom piece{{ product.stock|pluralize }} ready to ship
+          </span>
+        {% else %}
+          <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2">
+            <i class="bi bi-x-circle me-1"></i>Currently Out of Stock
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Description -->
+      <p class="mb-4" style="color: var(--hh-brown);">{{ product.description }}</p>
+
+      <!-- Add to Cart / Buy Now / Quantity Selector -->
+      {% if product.in_stock %}
+        <form method="post" action="{% url 'cart:add' product.id %}" class="mb-4">
+          {% csrf_token %}
+          <div class="row g-3 align-items-center">
+            <div class="col-auto">
+              <label for="productQuantityInput" class="form-label small fw-semibold mb-1 d-block">Quantity</label>
+              <div class="input-group" style="width: 132px;">
+                <button class="btn btn-outline-secondary" type="button" id="qtyMinusBtn" aria-label="Decrease quantity">&minus;</button>
+                <input
+                  type="number"
+                  id="productQuantityInput"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="{{ product.stock }}"
+                  class="form-control text-center fw-semibold"
+                >
+                <button class="btn btn-outline-secondary" type="button" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm d-flex flex-wrap gap-2 align-self-end">
+              <button type="submit" name="action" value="add" class="btn btn-hh-outline flex-fill">
+                <i class="bi bi-bag-plus me-2"></i>Add to Cart
+              </button>
+              <button type="submit" name="action" value="buy_now" class="btn btn-hh-primary flex-fill">
+                <i class="bi bi-lightning-charge me-1"></i>Buy Now
+              </button>
+            </div>
+          </div>
+        </form>
+      {% endif %}
+
+      <!-- Wishlist Button -->
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'accounts:toggle_wishlist' product.id %}" class="mb-4">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link p-0 text-decoration-none small fw-semibold">
+            {% if in_wishlist %}
+              <i class="bi bi-heart-fill text-danger me-1"></i>Saved in Wishlist
+            {% else %}
+              <i class="bi bi-heart me-1"></i>Save to Wishlist
+            {% endif %}
+          </button>
+        </form>
+      {% endif %}
+
+      <!-- Craftsmanship & Loom Specifications -->
+      <div class="hh-spec-card p-4">
+        <h2 class="h5 font-serif fw-bold mb-3" style="color: var(--hh-maroon);">
+          <i class="bi bi-patch-check me-2 text-warning"></i>Handloom Craftsmanship Specifications
+        </h2>
+        <dl class="row mb-0 small g-2">
+          <dt class="col-sm-4 text-muted">Weaving Technique</dt>
+          <dd class="col-sm-8 fw-semibold mb-1">{{ product.weaving_technique }}</dd>
+
+          <dt class="col-sm-4 text-muted">Fabric Information</dt>
+          <dd class="col-sm-8 fw-semibold mb-1">{{ product.fabric_info }}</dd>
+
+          <dt class="col-sm-4 text-muted">Saree Length</dt>
+          <dd class="col-sm-8 mb-1">{{ product.saree_length }}</dd>
+
+          <dt class="col-sm-4 text-muted">Blouse Information</dt>
+          <dd class="col-sm-8 mb-1">{{ product.blouse_info }}</dd>
+
+          <dt class="col-sm-4 text-muted">Artisan Region</dt>
+          <dd class="col-sm-8 fw-semibold mb-1">{{ product.artisan_region }}</dd>
+
+          {% if product.color_palette %}
+            <dt class="col-sm-4 text-muted">Color Palette</dt>
+            <dd class="col-sm-8 mb-1">{{ product.color_palette }}</dd>
+          {% endif %}
+
+          <dt class="col-sm-4 text-muted">Care Guide</dt>
+          <dd class="col-sm-8 mb-0">{{ product.care_instructions }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Handloom Sarees -->
+  {% if related_sarees %}
+    <hr class="my-5">
+    <section>
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="hh-section-eyebrow">You May Also Admire</span>
+          <h2 class="h3 font-serif fw-bold mb-0">Related Handloom Sarees</h2>
+        </div>
+        <a href="{% url 'products:shop' %}?category={{ product.category.slug }}" class="small fw-semibold">
+          More in {{ product.category.name }} <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="row g-4">
+        {% for rel in related_sarees %}
+          <div class="col-12 col-sm-6 col-lg-3">
+            {% include 'includes/_saree_card.html' with product=rel %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

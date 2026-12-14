@@ -1,0 +1,71 @@
+{% load static %}
+<div class="hh-saree-card">
+  <a href="{{ product.get_absolute_url }}" class="hh-saree-img-wrap d-block">
+    {% if product.primary_image %}
+      <img src="{{ product.primary_image.image.url }}" alt="{{ product.primary_image.alt_text|default:product.name }}" loading="lazy">
+    {% else %}
+      <img src="{% static 'images/hero_banner.jpg' %}" alt="{{ product.name }}" loading="lazy">
+    {% endif %}
+
+    {% if product.has_discount %}
+      <span class="hh-badge-discount">{{ product.discount_percentage }}% OFF</span>
+    {% endif %}
+
+    <span class="hh-badge-handloom">
+      <i class="bi bi-patch-check-fill text-warning me-1"></i>Handmade Loom
+    </span>
+  </a>
+
+  <div class="p-3 d-flex flex-column flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <span class="text-uppercase fw-semibold" style="font-size: 0.72rem; color: var(--hh-gold); letter-spacing: 0.08em;">
+        {{ product.category.name }}
+      </span>
+      {% if product.in_stock %}
+        <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.7rem;">
+          In Stock ({{ product.stock }})
+        </span>
+      {% else %}
+        <span class="badge bg-danger-subtle text-danger border border-danger-subtle" style="font-size: 0.7rem;">
+          Out of Stock
+        </span>
+      {% endif %}
+    </div>
+
+    <h3 class="h6 font-serif fw-bold mb-1">
+      <a href="{{ product.get_absolute_url }}" class="text-decoration-none" style="color: var(--hh-brown);">
+        {{ product.name }}
+      </a>
+    </h3>
+
+    <p class="small mb-2" style="color: var(--hh-brown-muted); font-size: 0.84rem;">
+      {{ product.short_description|default:product.description|truncatewords:14 }}
+    </p>
+
+    <div class="mt-auto">
+      <div class="d-flex align-items-baseline gap-2 mb-3">
+        <span class="hh-price-current">&#8377;{{ product.effective_price|floatformat:0 }}</span>
+        {% if product.has_discount %}
+          <span class="hh-price-original">&#8377;{{ product.price|floatformat:0 }}</span>
+        {% endif %}
+      </div>
+
+      <div class="d-flex gap-2">
+        <a href="{{ product.get_absolute_url }}" class="btn btn-hh-outline btn-sm flex-fill">
+          View Details
+        </a>
+        {% if product.in_stock %}
+          <form method="post" action="{% url 'cart:add' product.id %}" class="flex-fill">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-hh-primary btn-sm w-100">
+              <i class="bi bi-bag-plus me-1"></i>Add
+            </button>
+          </form>
+        {% else %}
+          <button class="btn btn-secondary btn-sm flex-fill" disabled>Sold Out</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-5 hh-cream-section">
+  <div class="container text-center">
+    <span class="hh-section-eyebrow">Weave Concierge</span>
+    <h1 class="display-5 fw-bold mb-2">Contact Handloom Heritage</h1>
+    <p class="text-muted mx-auto" style="max-width: 600px;">
+      Questions about a saree's weaving origin, bridal drape consultations, or an existing order? Write to our team.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+          <h2 class="h4 font-serif fw-bold mb-4">Send Us a Message</h2>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">Your Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">Email Address</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold">Subject</label>
+                {{ form.subject }}
+                {% if form.subject.errors %}<div class="text-danger small mt-1">{{ form.subject.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">Message</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-hh-primary px-4">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="p-4 p-md-5 rounded-4 border h-100" style="background-color: var(--hh-cream);">
+          <h2 class="h4 font-serif fw-bold mb-4">Atelier &amp; Customer Care</h2>
+          <div class="d-grid gap-4">
+            <div class="d-flex gap-3">
+              <div class="hh-feature-icon flex-shrink-0" style="width:44px;height:44px;font-size:1.1rem;">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Heritage Showroom</h3>
+                <p class="small text-muted mb-0">
+                  Road No. 12, Banjara Hills,<br>
+                  Hyderabad, Telangana 500034, India
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="hh-feature-icon flex-shrink-0" style="width:44px;height:44px;font-size:1.1rem;">
+                <i class="bi bi-telephone"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Telephone Support</h3>
+                <p class="small text-muted mb-0">+91 40 2335 8490<br>Mon &ndash; Sat, 10:00 AM &ndash; 7:00 PM IST</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="hh-feature-icon flex-shrink-0" style="width:44px;height:44px;font-size:1.1rem;">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Email</h3>
+                <p class="small text-muted mb-0">care@handloomheritage.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

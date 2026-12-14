@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-4 hh-cream-section">
+  <div class="container">
+    <span class="hh-section-eyebrow">Secure Order Placement</span>
+    <h1 class="h2 font-serif fw-bold mb-0">Checkout</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row g-4">
+        <!-- Shipping & Payment Form -->
+        <div class="col-lg-7">
+          <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+            <h2 class="h5 font-serif fw-bold mb-4">Shipping Address Details</h2>
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger small">{{ form.non_field_errors|striptags }}</div>
+            {% endif %}
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="{{ form.full_name.id_for_label }}" class="form-label small fw-semibold">Full Name</label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.email.id_for_label }}" class="form-label small fw-semibold">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.mobile_number.id_for_label }}" class="form-label small fw-semibold">Mobile Number</label>
+                {{ form.mobile_number }}
+                {% if form.mobile_number.errors %}<div class="text-danger small mt-1">{{ form.mobile_number.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.pin_code.id_for_label }}" class="form-label small fw-semibold">PIN Code</label>
+                {{ form.pin_code }}
+                {% if form.pin_code.errors %}<div class="text-danger small mt-1">{{ form.pin_code.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.shipping_address.id_for_label }}" class="form-label small fw-semibold">Shipping Address</label>
+                {{ form.shipping_address }}
+                {% if form.shipping_address.errors %}<div class="text-danger small mt-1">{{ form.shipping_address.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.city.id_for_label }}" class="form-label small fw-semibold">City</label>
+                {{ form.city }}
+                {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.state.id_for_label }}" class="form-label small fw-semibold">State</label>
+                {{ form.state }}
+                {% if form.state.errors %}<div class="text-danger small mt-1">{{ form.state.errors|striptags }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.notes.id_for_label }}" class="form-label small fw-semibold">Delivery Notes (Optional)</label>
+                {{ form.notes }}
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h2 class="h5 font-serif fw-bold mb-3">Payment Method</h2>
+            <div class="p-3 rounded-3 border mb-3" style="background-color: var(--hh-ivory);">
+              {% for radio in form.payment_method %}
+                <div class="form-check mb-1">
+                  {{ radio.tag }}
+                  <label class="form-check-label fw-semibold" for="{{ radio.id_for_label }}">
+                    {{ radio.choice_label }}
+                  </label>
+                </div>
+              {% endfor %}
+              {% if form.payment_method.errors %}
+                <div class="text-danger small mt-1">{{ form.payment_method.errors|striptags }}</div>
+              {% endif %}
+            </div>
+
+            {% if not razorpay_configured %}
+              <div class="alert alert-light border small text-muted mb-0">
+                <i class="bi bi-info-circle me-1"></i>
+                Online payments via Razorpay are integration-ready and will appear automatically once merchant keys are configured in environment settings. Cash on Delivery is active for all orders.
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+          <div class="p-4 bg-white rounded-4 border shadow-sm">
+            <h2 class="h5 font-serif fw-bold mb-4">Order Summary</h2>
+            <div class="d-grid gap-3 mb-3">
+              {% for item in items %}
+                <div class="d-flex justify-content-between align-items-start border-bottom pb-2">
+                  <div>
+                    <div class="fw-semibold small">{{ item.product.name }}</div>
+                    <div class="small text-muted">Qty: {{ item.quantity }} &times; &#8377;{{ item.product.effective_price|floatformat:0 }}</div>
+                  </div>
+                  <div class="fw-bold small">&#8377;{{ item.line_total|floatformat:2 }}</div>
+                </div>
+              {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Subtotal</span>
+              <span>&#8377;{{ cart.subtotal|floatformat:2 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-muted">Shipping</span>
+              <span>
+                {% if cart.shipping_cost == 0 %}
+                  <span class="text-success fw-semibold">Free</span>
+                {% else %}
+                  &#8377;{{ cart.shipping_cost|floatformat:2 }}
+                {% endif %}
+              </span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fs-5 fw-bold mb-4">
+              <span>Total Amount</span>
+              <span style="color: var(--hh-maroon);">&#8377;{{ cart.total_price|floatformat:2 }}</span>
+            </div>
+
+            <button type="submit" class="btn btn-hh-primary w-100 py-2">
+              <i class="bi bi-check2-circle me-2"></i>Place Handloom Order
+            </button>
+            <a href="{% url 'cart:detail' %}" class="btn btn-link w-100 text-center small mt-2">
+              Return to Shopping Cart
+            </a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

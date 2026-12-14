@@ -1,0 +1,529 @@
+/* ==========================================================================
+   Handloom Heritage - Traditional Indian Handloom Saree Storefront Theme
+   Palette: Cream & Ivory (#FAF6EE, #F3EBDD), Maroon (#631A26),
+            Dark Brown (#3B2318), Antique Gold (#C59B38)
+   ========================================================================== */
+
+:root {
+  --hh-ivory: #FAF6EE;
+  --hh-cream: #F3EBDD;
+  --hh-card-bg: #FFFFFF;
+  --hh-maroon: #631A26;
+  --hh-maroon-dark: #49111B;
+  --hh-brown: #3B2318;
+  --hh-brown-muted: #6B5344;
+  --hh-gold: #C59B38;
+  --hh-gold-light: #E6C97D;
+  --hh-border: #E5D8C3;
+  --hh-shadow: 0 10px 30px rgba(59, 35, 24, 0.08);
+  --hh-shadow-hover: 0 16px 40px rgba(99, 26, 38, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--hh-ivory);
+  color: var(--hh-brown);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, .font-serif {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: var(--hh-brown);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--hh-maroon);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--hh-maroon-dark);
+}
+
+/* Top Heritage Ribbon */
+.hh-topbar {
+  background-color: var(--hh-brown);
+  color: var(--hh-ivory);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.hh-topbar .gold-dot {
+  color: var(--hh-gold-light);
+}
+
+/* Navbar */
+.hh-navbar {
+  background-color: rgba(250, 246, 238, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hh-border);
+  box-shadow: 0 2px 14px rgba(59, 35, 24, 0.05);
+}
+
+.hh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--hh-maroon) !important;
+}
+
+.hh-brand-subtitle {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hh-gold);
+  line-height: 1;
+}
+
+.hh-nav-link {
+  color: var(--hh-brown) !important;
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.5rem 0.85rem !important;
+  position: relative;
+}
+
+.hh-nav-link:hover,
+.hh-nav-link.active {
+  color: var(--hh-maroon) !important;
+}
+
+.hh-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background-color: var(--hh-gold);
+}
+
+.hh-search-input {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hh-border);
+  border-radius: 50rem 0 0 50rem;
+  font-size: 0.88rem;
+  color: var(--hh-brown);
+}
+
+.hh-search-input:focus {
+  border-color: var(--hh-gold);
+  box-shadow: 0 0 0 0.2rem rgba(197, 155, 56, 0.18);
+}
+
+.hh-search-btn {
+  background-color: var(--hh-maroon);
+  color: #FFFFFF;
+  border: 1px solid var(--hh-maroon);
+  border-radius: 0 50rem 50rem 0;
+}
+
+.hh-search-btn:hover {
+  background-color: var(--hh-maroon-dark);
+  color: #FFFFFF;
+}
+
+/* Buttons */
+.btn-hh-primary {
+  background-color: var(--hh-maroon);
+  border-color: var(--hh-maroon);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 0.62rem 1.4rem;
+  border-radius: 0.45rem;
+  transition: all 0.25s ease;
+}
+
+.btn-hh-primary:hover,
+.btn-hh-primary:focus {
+  background-color: var(--hh-maroon-dark);
+  border-color: var(--hh-maroon-dark);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(99, 26, 38, 0.22);
+}
+
+.btn-hh-gold {
+  background-color: var(--hh-gold);
+  border-color: var(--hh-gold);
+  color: var(--hh-brown);
+  font-weight: 700;
+  padding: 0.65rem 1.5rem;
+  border-radius: 0.45rem;
+  transition: all 0.25s ease;
+}
+
+.btn-hh-gold:hover {
+  background-color: #B48B2B;
+  border-color: #B48B2B;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-hh-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--hh-maroon);
+  color: var(--hh-maroon);
+  font-weight: 600;
+  padding: 0.58rem 1.3rem;
+  border-radius: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.btn-hh-outline:hover {
+  background-color: var(--hh-maroon);
+  color: #FFFFFF;
+}
+
+/* Cart Icon Badge */
+.hh-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--hh-cream);
+  color: var(--hh-maroon);
+  border: 1px solid var(--hh-border);
+}
+
+.hh-cart-btn:hover {
+  background-color: var(--hh-maroon);
+  color: #FFFFFF;
+}
+
+.hh-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background-color: var(--hh-gold);
+  color: var(--hh-brown);
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--hh-ivory);
+}
+
+/* Section Headings & Ornate Divider */
+.hh-section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hh-gold);
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+.hh-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0.75rem auto 1.5rem;
+  max-width: 220px;
+}
+
+.hh-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hh-gold), transparent);
+}
+
+.hh-divider i {
+  color: var(--hh-gold);
+  font-size: 0.9rem;
+}
+
+/* Hero Section */
+.hh-hero {
+  position: relative;
+  background-color: var(--hh-brown);
+  color: #FFFFFF;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hh-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.58;
+}
+
+.hh-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(44, 21, 16, 0.92) 0%, rgba(73, 17, 27, 0.78) 52%, rgba(44, 21, 16, 0.35) 100%);
+}
+
+.hh-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hh-hero-title {
+  color: #FAF6EE;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hh-hero-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(230, 201, 125, 0.65);
+  border-radius: 999px;
+  color: var(--hh-gold-light);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background-color: rgba(59, 35, 24, 0.55);
+}
+
+/* Product Saree Cards */
+.hh-saree-card {
+  background-color: var(--hh-card-bg);
+  border: 1px solid var(--hh-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hh-saree-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hh-shadow-hover);
+}
+
+.hh-saree-img-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-color: var(--hh-cream);
+  overflow: hidden;
+}
+
+.hh-saree-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.hh-saree-card:hover .hh-saree-img-wrap img {
+  transform: scale(1.04);
+}
+
+.hh-badge-discount {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background-color: var(--hh-maroon);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+}
+
+.hh-badge-handloom {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background-color: rgba(250, 246, 238, 0.92);
+  color: var(--hh-brown);
+  border: 1px solid var(--hh-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+}
+
+.hh-price-current {
+  color: var(--hh-maroon);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.hh-price-original {
+  color: var(--hh-brown-muted);
+  text-decoration: line-through;
+  font-size: 0.9rem;
+}
+
+/* Category & Feature Cards */
+.hh-cream-section {
+  background-color: var(--hh-cream);
+  border-top: 1px solid var(--hh-border);
+  border-bottom: 1px solid var(--hh-border);
+}
+
+.hh-category-pill-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hh-border);
+  border-radius: 0.75rem;
+  padding: 1.1rem;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+
+.hh-category-pill-card:hover {
+  border-color: var(--hh-gold);
+  box-shadow: var(--hh-shadow);
+  transform: translateY(-3px);
+}
+
+.hh-feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--hh-maroon);
+  color: var(--hh-gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--hh-gold);
+}
+
+/* Product Detail Gallery */
+.hh-detail-main-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 1px solid var(--hh-border);
+  background-color: var(--hh-cream);
+}
+
+.hh-thumb-btn {
+  border: 2px solid var(--hh-border);
+  border-radius: 0.5rem;
+  padding: 2px;
+  background: #FFFFFF;
+  cursor: pointer;
+  width: 78px;
+  height: 98px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.hh-thumb-btn.active,
+.hh-thumb-btn:hover {
+  border-color: var(--hh-maroon);
+}
+
+.hh-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.35rem;
+}
+
+/* Spec Table */
+.hh-spec-card {
+  background-color: var(--hh-cream);
+  border: 1px solid var(--hh-border);
+  border-radius: 0.75rem;
+}
+
+/* Order Progress Stepper */
+.hh-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.hh-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.hh-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin: 0 auto 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background-color: var(--hh-cream);
+  border: 2px solid var(--hh-border);
+  color: var(--hh-brown-muted);
+}
+
+.hh-step.completed .hh-step-circle {
+  background-color: var(--hh-maroon);
+  border-color: var(--hh-gold);
+  color: #FFFFFF;
+}
+
+/* Footer */
+.hh-footer {
+  background-color: var(--hh-brown);
+  color: #EADFD0;
+  border-top: 4px solid var(--hh-gold);
+}
+
+.hh-footer h5 {
+  color: var(--hh-gold-light);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.hh-footer a {
+  color: #DFD2C0;
+  font-size: 0.92rem;
+}
+
+.hh-footer a:hover {
+  color: var(--hh-gold-light);
+}
+
+/* Form Focus Theme */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hh-gold);
+  box-shadow: 0 0 0 0.2rem rgba(197, 155, 56, 0.18);
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  .hh-hero {
+    min-height: 440px;
+  }
+  .hh-brand {
+    font-size: 1.2rem;
+  }
+}

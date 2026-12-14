@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart | Handloom Heritage{% endblock %}
+
+{% block content %}
+<section class="py-4 hh-cream-section">
+  <div class="container">
+    <span class="hh-section-eyebrow">Your Bag</span>
+    <h1 class="h2 font-serif fw-bold mb-0">Shopping Cart</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    {% if items %}
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="bg-white rounded-4 border shadow-sm overflow-hidden">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead style="background-color: var(--hh-cream);">
+                  <tr class="small text-uppercase">
+                    <th class="ps-4 py-3">Handloom Saree</th>
+                    <th class="py-3">Price</th>
+                    <th class="py-3">Quantity</th>
+                    <th class="py-3">Total</th>
+                    <th class="pe-4 py-3 text-end">Remove</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in items %}
+                    <tr>
+                      <td class="ps-4 py-3">
+                        <div class="d-flex align-items-center gap-3">
+                          <a href="{{ item.product.get_absolute_url }}">
+                            {% if item.product.primary_image %}
+                              <img src="{{ item.product.primary_image.image.url }}" alt="{{ item.product.name }}" class="rounded" style="width: 68px; height: 88px; object-fit: cover;">
+                            {% else %}
+                              <img src="{% static 'images/hero_banner.jpg' %}" alt="{{ item.product.name }}" class="rounded" style="width: 68px; height: 88px; object-fit: cover;">
+                            {% endif %}
+                          </a>
+                          <div>
+                            <div class="small text-muted">{{ item.product.category.name }}</div>
+                            <a href="{{ item.product.get_absolute_url }}" class="fw-semibold" style="color: var(--hh-brown);">
+                              {{ item.product.name }}
+                            </a>
+                            <div class="small text-muted">Available stock: {{ item.product.stock }}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="fw-semibold">&#8377;{{ item.product.effective_price|floatformat:0 }}</td>
+                      <td>
+                        <div class="d-inline-flex align-items-center border rounded">
+                          <form method="post" action="{% url 'cart:update' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="operation" value="decrease">
+                            <button type="submit" class="btn btn-sm btn-link text-dark text-decoration-none px-2" aria-label="Decrease quantity">&minus;</button>
+                          </form>
+                          <span class="px-2 fw-semibold small">{{ item.quantity }}</span>
+                          <form method="post" action="{% url 'cart:update' item.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="operation" value="increase">
+                            <button type="submit" class="btn btn-sm btn-link text-dark text-decoration-none px-2" aria-label="Increase quantity">+</button>
+                          </form>
+                        </div>
+                      </td>
+                      <td class="fw-bold" style="color: var(--hh-maroon);">&#8377;{{ item.line_total|floatformat:0 }}</td>
+                      <td class="pe-4 text-end">
+                        <form method="post" action="{% url 'cart:remove' item.id %}">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Remove item">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <a href="{% url 'products:shop' %}" class="btn btn-hh-outline btn-sm">
+              <i class="bi bi-arrow-left me-1"></i>Continue Shopping
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="p-4 bg-white rounded-4 border shadow-sm">
+            <h2 class="h5 font-serif fw-bold mb-3">Order Summary</h2>
+
+            {% if remaining_for_free_shipping > 0 %}
+              <div class="alert alert-warning small py-2 mb-3">
+                Add &#8377;{{ remaining_for_free_shipping|floatformat:0 }} more for complimentary pan-India shipping.
+              </div>
+            {% else %}
+              <div class="alert alert-success small py-2 mb-3">
+                <i class="bi bi-truck me-1"></i>You qualify for complimentary shipping!
+              </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Subtotal ({{ cart.total_items }} saree{{ cart.total_items|pluralize }})</span>
+              <span class="fw-semibold">&#8377;{{ cart.subtotal|floatformat:2 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-muted">Shipping</span>
+              <span class="fw-semibold">
+                {% if cart.shipping_cost == 0 %}
+                  <span class="text-success">Free</span>
+                {% else %}
+                  &#8377;{{ cart.shipping_cost|floatformat:2 }}
+                {% endif %}
+              </span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fs-5 fw-bold mb-4">
+              <span>Total</span>
+              <span style="color: var(--hh-maroon);">&#8377;{{ cart.total_price|floatformat:2 }}</span>
+            </div>
+
+            <a href="{% url 'orders:checkout' %}" class="btn btn-hh-primary w-100 py-2">
+              Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="p-5 text-center bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 600px;">
+        <i class="bi bi-bag-heart fs-1 text-muted d-block mb-3"></i>
+        <h2 class="h4 font-serif fw-bold mb-2">Your Handloom Shopping Bag Is Empty</h2>
+        <p class="text-muted mb-4">Explore our authentic handmade sarees woven across India's finest handloom clusters.</p>
+        <a href="{% url 'products:shop' %}" class="btn btn-hh-primary">Continue Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
